@@ -2,7 +2,7 @@
 // Can be used to setup custom configuration, and more.
 // See puppeteer docs for more options:
 // https://github.com/GoogleChrome/puppeteer).
-import penthouse from "penthouse";
+import penthouse from "penthouse-esm";
 import puppeteer from "puppeteer"; // installed by penthouse
 
 const browserPromise = puppeteer.launch({

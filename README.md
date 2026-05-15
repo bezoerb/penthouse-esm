@@ -1,12 +1,13 @@
-# penthouse
+# penthouse-esm
 
-> Critical Path CSS Generator
+> Critical Path CSS Generator (ESM fork of [penthouse](https://github.com/pocketjoso/penthouse))
 
 [![NPM version][npm-image]][npm-url]
-[![Build Status][travis-image]][travis-url]
 [![Downloads][dlcounter-image]][npm-url]
 
 ## About
+
+This is a maintained ESM-only fork of [pocketjoso/penthouse](https://github.com/pocketjoso/penthouse) with updated dependencies (Puppeteer 25, css-tree 3, Node 22+).
 
 Penthouse is the original critical path css generator, helping you out to speed up page rendering for your websites. Supply your site's full CSS and the page you want to create the critical CSS for, and Penthouse will return the critical CSS needed to perfectly render the above the fold content of the page. Read more about critical path css [here](http://www.phpied.com/css-and-the-critical-path/).
 
@@ -17,14 +18,17 @@ The process is automatic and the generated CSS is production ready as is. Behind
 (If you don’t want to write code, you can use [the online hosted version](https://jonassebastianohlsson.com/criticalpathcssgenerator/).)
 
 ```
-yarn add --dev penthouse
+pnpm add -D penthouse-esm
 ```
 
-(or `npm install`, if not using [yarn](https://yarnpkg.com))
+(or `npm install -D penthouse-esm` / `yarn add -D penthouse-esm`)
 
 ### Basic example
 
 ```js
+import penthouse from "penthouse-esm";
+import fs from "node:fs";
+
 penthouse({
   url: "http://google.com",
   cssString: "body { color: red }",
@@ -36,13 +40,13 @@ penthouse({
 
 ### More examples
 
-https://github.com/pocketjoso/penthouse/tree/master/examples
+https://github.com/bezoerb/penthouse-esm/tree/main/examples
 
 ### Performance when running many jobs
 
 Penthouse is optimised for running many jobs in parallel.
 One shared browser instance is re-used and each job runs in its own browser tab.
-There's only so many jobs you can run in parallel before your machine starts running out of resources. To run many jobs effectively, see the [many urls example](https://github.com/pocketjoso/penthouse/tree/master/examples/many-urls.js).
+There's only so many jobs you can run in parallel before your machine starts running out of resources. To run many jobs effectively, see the [many urls example](https://github.com/bezoerb/penthouse-esm/tree/main/examples/many-urls.js).
 
 ## Options
 
@@ -55,13 +59,13 @@ Only `url` and `cssString` are required - all other options are optional. Note t
 | css                           | `string`                                     |                                                                                                             | Path to original css file on disk (if using instead of `cssString`)                                                                                                                                                                                                                                                                                                                                                           |
 | width                         | `integer`                                    | `1300`                                                                                                      | Width for critical viewport                                                                                                                                                                                                                                                                                                                                                                                                   |
 | height                        | `integer`                                    | `900`                                                                                                       | Height for critical viewport                                                                                                                                                                                                                                                                                                                                                                                                  |
-| screenshots                   | `object`                                     |                                                                                                             | Configuration for screenshots (not used by default). See [Screenshot example](https://github.com/pocketjoso/penthouse/tree/master/examples/screenshots.js)                                                                                                                                                                                                                                                                    |
+| screenshots                   | `object`                                     |                                                                                                             | Configuration for screenshots (not used by default). See [Screenshot example](https://github.com/bezoerb/penthouse-esm/tree/main/examples/screenshots.js)                                                                                                                                                                                                                                                                    |
 | keepLargerMediaQueries        | `boolean`                                    | `false`                                                                                                     | Keep media queries even for width/height values larger than critical viewport.                                                                                                                                                                                                                                                                                                                                                |
 | forceInclude                  | `array`                                      | `[]`                                                                                                        | Array of css selectors to keep in critical css, even if not appearing in critical viewport. Strings or regex (f.e. `['.keepMeEvenIfNotSeenInDom', /^\.button/]`)                                                                                                                                                                                                                                                              |
 | forceExclude                  | `array`                                      | `[]`                                                                                                        | Array of css selectors to remove in critical css, even if appearing in critical viewport. Strings or regex (f.e. `['.doNotKeepMeEvenIfNotSeenInDom', /^\.button/]`)                                                                                                                                                                                                                                                           |
 | propertiesToRemove            | `array`                                      | `['(.*)transition(.*)', 'cursor', 'pointer-events', '(-webkit-)?tap-highlight-color', '(.*)user-select']` ] | Css properties to filter out from critical css                                                                                                                                                                                                                                                                                                                                                                                |
 | timeout                       | `integer`                                    | `30000`                                                                                                     | Ms; abort critical CSS generation after this time                                                                                                                                                                                                                                                                                                                                                                             |
-| puppeteer                     | `object`                                     |                                                                                                             | Settings for puppeteer. See [Custom puppeteer browser example](https://github.com/pocketjoso/penthouse/tree/master/examples/custom-browser.js)                                                                                                                                                                                                                                                                                |
+| puppeteer                     | `object`                                     |                                                                                                             | Settings for puppeteer. See [Custom puppeteer browser example](https://github.com/bezoerb/penthouse-esm/tree/main/examples/custom-browser.js)                                                                                                                                                                                                                                                                                |
 | pageLoadSkipTimeout           | `integer`                                    | `0`                                                                                                         | Ms; stop waiting for page load after this time (for sites when page load event is unreliable)                                                                                                                                                                                                                                                                                                                                 |
 | renderWaitTime                | `integer`                                    | `100`                                                                                                       | ms; wait time after page load before critical css extraction starts (also before "before" screenshot is taken, if used)                                                                                                                                                                                                                                                                                                       |
 | blockJSRequests               | `boolean`                                    | `true`                                                                                                      | set to false to load JS (not recommended)                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -120,8 +124,6 @@ Solution: Consider whether it really should appear so early in the DOM, or use t
 
 Problems with special characters like &#8594; after converting? Make sure you use the correct hexadecimal format in your CSS. You can always get this format from your browser console, by entering '&#8594;'`.charCodeAt(0).toString(16)` (answer for this arrow glyph is `2192`). When using hexadecimal format in CSS it needs to be prepended with a backslash, like so: `\2192` (f.e. `content: '\2192';`)
 
-[npm-image]: https://badge.fury.io/js/penthouse.svg
-[npm-url]: https://npmjs.org/package/penthouse
-[travis-url]: https://travis-ci.org/pocketjoso/penthouse
-[travis-image]: https://secure.travis-ci.org/pocketjoso/penthouse.svg?branch=master
-[dlcounter-image]: https://img.shields.io/npm/dm/penthouse.svg?style=flat
+[npm-image]: https://badge.fury.io/js/penthouse-esm.svg
+[npm-url]: https://npmjs.org/package/penthouse-esm
+[dlcounter-image]: https://img.shields.io/npm/dm/penthouse-esm.svg?style=flat

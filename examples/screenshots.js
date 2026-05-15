@@ -3,7 +3,7 @@
 // `-before`, of original page
 // `-after`, with all css on page replaced by the generated critical css
 
-import penthouse from "penthouse";
+import penthouse from "penthouse-esm";
 
 // These settings will produce two screenshots:
 // 'homepage-before.jpg'

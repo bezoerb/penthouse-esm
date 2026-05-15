@@ -1,4 +1,4 @@
-import penthouse from "penthouse";
+import penthouse from "penthouse-esm";
 import fs from "fs";
 
 void penthouse({

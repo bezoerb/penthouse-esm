@@ -1,28 +1,35 @@
 {
-  "name": "penthouse",
-  "version": "2.3.3",
-  "description": "Generate critical path CSS for web pages",
+  "name": "penthouse-esm",
+  "version": "3.0.0",
+  "description": "Generate critical path CSS for web pages (ESM fork of penthouse)",
   "keywords": [
     "CSS Critical Path Generator",
     "build",
     "chrome:headless",
     "css",
+    "esm",
     "performance",
     "tool"
   ],
-  "homepage": "https://github.com/pocketjoso/penthouse",
+  "homepage": "https://github.com/bezoerb/penthouse-esm",
   "bugs": {
-    "url": "https://github.com/pocketjoso/penthouse/issues"
+    "url": "https://github.com/bezoerb/penthouse-esm/issues"
   },
   "license": "MIT",
   "author": {
-    "name": "Jonas Ohlsson Aden",
-    "email": "jonas.sebastian.ohlsson@gmail.com",
-    "url": "https://jonassebastianohlsson.com"
+    "name": "Ben Zörb",
+    "email": "benjamin.zoerb@jvm.com"
   },
+  "contributors": [
+    {
+      "name": "Jonas Ohlsson Aden",
+      "email": "jonas.sebastian.ohlsson@gmail.com",
+      "url": "https://jonassebastianohlsson.com"
+    }
+  ],
   "repository": {
     "type": "git",
-    "url": "git://github.com/pocketjoso/penthouse.git#master"
+    "url": "git+https://github.com/bezoerb/penthouse-esm.git"
   },
   "files": [
     "src"
